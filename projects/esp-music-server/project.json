@@ -1,0 +1,48 @@
+{
+  "id": "esp-music-server",
+  "name": "ESP Music Server",
+  "tagline": "Servidor de música local: toca as músicas de um cartão SD pela rede Wi-Fi.",
+  "icon": "🎵",
+  "tags": ["áudio", "Wi-Fi", "cartão SD"],
+  "board": "esp32s3",
+  "sketch": "firmware/espmusic_hw125",
+  "options": "PartitionScheme=huge_app",
+  "libraries": [
+    "ESP Async WebServer",
+    "Async TCP",
+    "Adafruit GFX Library",
+    "Adafruit SSD1306",
+    "Improv WiFi Library"
+  ],
+  "wifi": true,
+  "description": [
+    "O ESP32-S3 lê as músicas de um cartão microSD e transmite pela sua rede Wi-Fi (streaming HTTP com suporte a avançar e voltar).",
+    "Um gerenciador de arquivos na web permite criar pastas e enviar músicas ou pastas inteiras arrastando para a página. Um app para Android, Linux e Windows toca a biblioteca, com capas e playlists."
+  ],
+  "requirements": [
+    "ESP32-S3 com 4 MB de flash ou mais",
+    "Módulo de cartão microSD (SPI) e um cartão formatado em FAT32",
+    "Display OLED SSD1306 (opcional)",
+    "Rede Wi-Fi de 2,4 GHz"
+  ],
+  "sections": [
+    {
+      "title": "Ligações do cartão SD",
+      "items": [
+        "CS → GPIO 10",
+        "MOSI → GPIO 11",
+        "SCK → GPIO 12",
+        "MISO → GPIO 13",
+        "GND → GND e VCC → conforme o módulo (3V3, ou 5V se o módulo tiver regulador, como o HW-125)",
+        "OLED: SDA → GPIO 8 e SCL → GPIO 9"
+      ]
+    }
+  ],
+  "after_install": [
+    "Coloque o cartão SD (as músicas ficam na pasta /musicas, criada sozinha).",
+    "No gerenciador de arquivos, arraste suas pastas de músicas para a página para enviá-las."
+  ],
+  "links": [
+    {"label": "App e código-fonte", "url": "https://github.com/SEU_USUARIO/esp-music-server"}
+  ]
+}

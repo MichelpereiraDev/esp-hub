@@ -1,0 +1,109 @@
+name: Build e publicar o site
+
+# 1. valida os projetos e monta a matriz (projeto x variante)
+# 2. compila cada firmware com o arduino-cli
+# 3. gera o site estático (scripts/hub.py build) e publica no GitHub Pages (só em push na main)
+on:
+  push:
+    branches: [main]
+    paths: ['projects/**', 'site/**', 'site.json', 'scripts/**', '.github/workflows/build.yml']
+  pull_request:
+    paths: ['projects/**', 'site/**', 'site.json', 'scripts/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: Validar projetos
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/hub.py validate
+      - id: plan
+        run: echo "matrix=$(python3 scripts/hub.py plan)" >> "$GITHUB_OUTPUT"
+
+  firmware:
+    name: ${{ matrix.project }} (${{ matrix.variant }})
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.arduino15
+            ~/Arduino/libraries
+          key: arduino-${{ hashFiles('projects/*/project.json') }}
+          restore-keys: arduino-
+      - name: Core ESP32 e bibliotecas
+        env:
+          LIBS: ${{ matrix.libs }}
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+          printf '%s\n' "$LIBS" | while IFS= read -r lib; do
+            if [ -n "$lib" ]; then arduino-cli lib install "$lib"; fi
+          done
+      - name: Compilar
+        env:
+          FQBN: ${{ matrix.fqbn }}
+          SKETCH: ${{ matrix.sketch }}
+        run: |
+          arduino-cli compile --fqbn "$FQBN" --export-binaries --output-dir out "$SKETCH"
+          ls -l out
+          mkdir -p bins
+          cp out/*.ino.merged.bin "bins/${{ matrix.project }}-${{ matrix.variant }}.bin"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: bins/*.bin
+          if-no-files-found: error
+
+  site:
+    name: Gerar o site
+    needs: firmware
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fw-*
+          path: fw
+          merge-multiple: true
+      - run: python3 scripts/hub.py build --firmware-dir fw --out dist
+      # site pronto para baixar (qualquer repositório) e testar com: python3 -m http.server -d dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private }}
+        with:
+          path: dist
+
+  deploy:
+    name: Publicar no GitHub Pages
+    needs: site
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
