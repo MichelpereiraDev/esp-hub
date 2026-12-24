@@ -42,6 +42,25 @@ esp-hub/
 
 Os links do site são relativos, então ele funciona tanto em `usuario.github.io/repo/` quanto num domínio próprio (**Settings → Pages → Custom domain**).
 
+## Publicar o app (Android, Linux, Windows) de um projeto
+
+Os instaladores ficam numa *release* fixa do GitHub (uma por projeto, com tag `<id>-app`), e a página do projeto aponta para ela em `downloads` do `project.json`. Os nomes dos arquivos são fixos, então os links nunca mudam quando você atualiza o app.
+
+```bash
+cd PASTA_ONDE_ESTAO_OS_ARQUIVOS   # espmusic-android.apk, espmusic-linux-amd64.deb, espmusic-windows-x64.zip
+
+# primeira vez
+gh release create esp-music-server-app -R MichelpereiraDev/esp-hub \
+  --title "ESP Music Server: app" --notes "Instaladores do app." \
+  espmusic-android.apk espmusic-linux-amd64.deb espmusic-windows-x64.zip
+
+# nas próximas versões (substitui os arquivos de mesmo nome)
+gh release upload esp-music-server-app -R MichelpereiraDev/esp-hub --clobber \
+  espmusic-android.apk espmusic-linux-amd64.deb espmusic-windows-x64.zip
+```
+
+Se mudar os nomes dos arquivos, ajuste as `url` em `projects/<id>/project.json`. Para arquivos pequenos dá para usar `"file"` em vez de `"url"`, mas isso engorda o histórico do git a cada versão.
+
 ## Testar no seu computador
 
 ```bash

@@ -3,7 +3,11 @@
   "name": "ESP Music Server",
   "tagline": "Servidor de música local: toca as músicas de um cartão SD pela rede Wi-Fi.",
   "icon": "🎵",
-  "tags": ["áudio", "Wi-Fi", "cartão SD"],
+  "tags": [
+    "áudio",
+    "Wi-Fi",
+    "cartão SD"
+  ],
   "board": "esp32s3",
   "sketch": "firmware/espmusic_hw125",
   "options": "PartitionScheme=huge_app",
@@ -40,9 +44,29 @@
   ],
   "after_install": [
     "Coloque o cartão SD (as músicas ficam na pasta /musicas, criada sozinha).",
-    "No gerenciador de arquivos, arraste suas pastas de músicas para a página para enviá-las."
+    "No gerenciador de arquivos, arraste suas pastas de músicas para a página para enviá-las.",
+    "Instale o app no celular ou computador, digite o IP do servidor (o do OLED ou do Visit Device) e toque em Conectar."
   ],
-  "links": [
-    {"label": "App e código-fonte", "url": "https://github.com/SEU_USUARIO/esp-music-server"}
+  "links": [],
+  "downloads_title": "Baixar o app (Android, Linux e Windows)",
+  "downloads": [
+    {
+      "label": "Android (APK)",
+      "platform": "android",
+      "url": "https://github.com/MichelpereiraDev/esp-hub/releases/download/esp-music-server-app/espmusic-android.apk",
+      "note": "Ao instalar, permita apps de fontes desconhecidas."
+    },
+    {
+      "label": "Linux (.deb)",
+      "platform": "linux",
+      "url": "https://github.com/MichelpereiraDev/esp-hub/releases/download/esp-music-server-app/espmusic-linux-amd64.deb",
+      "note": "sudo apt install ./espmusic-linux-amd64.deb"
+    },
+    {
+      "label": "Windows (.zip)",
+      "platform": "windows",
+      "url": "https://github.com/MichelpereiraDev/esp-hub/releases/download/esp-music-server-app/espmusic-windows-x64.zip",
+      "note": "Extraia a pasta inteira e abra espmusic.exe."
+    }
   ]
 }

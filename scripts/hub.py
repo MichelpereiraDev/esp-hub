@@ -112,6 +112,17 @@ def load_project(pdir: Path):
     for link in cfg.get("links", []):
         if not (isinstance(link, dict) and str(link.get("url", "")).startswith(("https://", "http://")) and link.get("label")):
             errs.append('cada item de "links" precisa de "label" e "url" (http/https)')
+    for d in cfg.get("downloads", []):
+        if not (isinstance(d, dict) and d.get("label")):
+            errs.append('cada item de "downloads" precisa de "label"')
+        elif d.get("url"):
+            if not str(d["url"]).startswith(("https://", "http://")):
+                errs.append(f'download "{d["label"]}": "url" deve começar com http(s)://')
+        elif d.get("file"):
+            if not (pdir / d["file"]).is_file():
+                errs.append(f'download "{d["label"]}": arquivo não existe: {d["file"]}')
+        else:
+            errs.append(f'download "{d["label"]}": informe "url" ou "file"')
     if errs:
         raise ProjectError("; ".join(errs))
 
@@ -288,6 +299,7 @@ def render_project(cfg, site):
 <span slot="not-allowed" class="note">A página precisa ser aberta por <b>https://</b> (ou <b>http://localhost</b>) para acessar a porta USB.</span>
 </esp-web-install-button>
 <div class="ver">Versão {esc(cfg['_version'])}</div></section>
+{render_downloads(cfg)}
 {sections}
 <section class="card"><h2>Passo a passo</h2>{steps_html}{links}</section>
 <section class="card"><h2>Problemas comuns</h2>
@@ -300,6 +312,25 @@ def render_project(cfg, site):
 {wifi_trouble}</section>"""
     head = f'<script type="module" src="https://unpkg.com/esp-web-tools@{EWT_VERSION}/dist/web/install-button.js?module"></script>\n'
     return page(f"{cfg['name']} · {site['title']}", 2, body, site, head, cfg["tagline"])
+
+
+def render_downloads(cfg):
+    items = cfg.get("downloads", [])
+    if not items:
+        return ""
+    icons = {"android": "🤖", "linux": "🐧", "windows": "🪟", "macos": "🍎", "ios": "📱"}
+    rows = []
+    for d in items:
+        local = not d.get("url")
+        href = d["url"] if not local else "downloads/" + Path(d["file"]).name
+        note = f'<span class="dnote">{esc(d["note"])}</span>' if d.get("note") else ""
+        rows.append(
+            f'<a class="dl" href="{esc(href)}"{" download" if local else ""}>'
+            f'<span class="dico">{icons.get(d.get("platform", ""), "📦")}</span>'
+            f'<span><b>{esc(d["label"])}</b>{note}</span></a>'
+        )
+    title = cfg.get("downloads_title", "Baixar o app")
+    return f'<section class="card"><h2>{esc(title)}</h2><div class="dls">{"".join(rows)}</div></section>'
 
 
 def make_manifest(cfg):
@@ -351,6 +382,10 @@ def cmd_build(args):
             else:
                 print(f"ERRO: falta o binário {src}", file=sys.stderr)
                 return 1
+        for d in cfg.get("downloads", []):
+            if not d.get("url"):
+                (pout / "downloads").mkdir(exist_ok=True)
+                shutil.copy(cfg["_dir"] / d["file"], pout / "downloads" / Path(d["file"]).name)
         (pout / "manifest.json").write_text(json.dumps(make_manifest(cfg), indent=2, ensure_ascii=False), encoding="utf-8")
         (pout / "index.html").write_text(render_project(cfg, site), encoding="utf-8")
         catalog.append(

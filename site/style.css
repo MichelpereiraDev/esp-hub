@@ -48,3 +48,8 @@ details p,details ul{margin:8px 0 0;color:var(--mut)}
 .note{color:var(--warn);font-size:14px}
 .links{margin:14px 0 0}
 .foot{color:var(--mut);font-size:13px;text-align:center;padding-bottom:40px}
+.dls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.dl{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--txt)}
+.dl:hover{border-color:var(--acc)}
+.dico{font-size:28px;line-height:1}
+.dnote{display:block;color:var(--mut);font-size:13px;margin-top:2px}

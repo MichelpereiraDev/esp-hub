@@ -39,6 +39,7 @@
 | `libraries` | não | Nomes do Gerenciador de Bibliotecas do Arduino |
 | `version` | não | Se faltar, vem de `#define FW_VERSION "x.y.z"` no sketch |
 | `wifi` | não | `true` mostra no passo a passo a etapa de configurar o Wi-Fi (Improv). O sketch precisa implementar o Improv: veja o `esp-music-server` |
+| `downloads` | não | Botões de download na página (apps, manuais...). Cada item: `label`, `platform` (`android`, `linux`, `windows`), `note` e **`url`** (link direto) ou **`file`** (arquivo dentro da pasta do projeto, copiado para o site). Para arquivos grandes use uma *release* (veja o README) |
 | `description`, `requirements`, `sections`, `after_install`, `links`, `tags`, `icon` | não | Conteúdo da página |
 | `variants` | não | Por padrão, duas variantes para o S3 (Serial na USB nativa e na ponte UART). Só mude se souber o motivo |
 
