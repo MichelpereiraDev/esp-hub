@@ -21,7 +21,7 @@
   "wifi": true,
   "description": [
     "O ESP32-S3 lê as músicas de um cartão microSD e transmite pela sua rede Wi-Fi (streaming HTTP com suporte a avançar e voltar).",
-    "Um gerenciador de arquivos na web permite criar pastas e enviar músicas ou pastas inteiras arrastando para a página. Um app para Android, Linux e Windows toca a biblioteca, com capas e playlists."
+    "Um gerenciador de arquivos na web permite criar pastas e enviar músicas ou pastas inteiras arrastando para a página. Um app para Android e Linux (Windows em breve) toca a biblioteca, com capas e playlists."
   ],
   "requirements": [
     "ESP32-S3 com 4 MB de flash ou mais",
@@ -47,26 +47,25 @@
     "No gerenciador de arquivos, arraste suas pastas de músicas para a página para enviá-las.",
     "Instale o app no celular ou computador, digite o IP do servidor (o do OLED ou do Visit Device) e toque em Conectar."
   ],
-  "links": [],
-  "downloads_title": "Baixar o app (Android, Linux e Windows)",
+  "links": [
+    {
+      "label": "Código-fonte e todas as versões do app",
+      "url": "https://github.com/MichelpereiraDev/esp-music-server/releases"
+    }
+  ],
+  "downloads_title": "Baixar o app (Android e Linux)",
   "downloads": [
     {
       "label": "Android (APK)",
       "platform": "android",
-      "url": "https://github.com/MichelpereiraDev/esp-hub/releases/download/esp-music-server-app/espmusic-android.apk",
+      "url": "https://github.com/MichelpereiraDev/esp-music-server/releases/latest/download/espmusic-android.apk",
       "note": "Ao instalar, permita apps de fontes desconhecidas."
     },
     {
-      "label": "Linux (.deb)",
+      "label": "Linux (.tar.gz)",
       "platform": "linux",
-      "url": "https://github.com/MichelpereiraDev/esp-hub/releases/download/esp-music-server-app/espmusic-linux-amd64.deb",
-      "note": "sudo apt install ./espmusic-linux-amd64.deb"
-    },
-    {
-      "label": "Windows (.zip)",
-      "platform": "windows",
-      "url": "https://github.com/MichelpereiraDev/esp-hub/releases/download/esp-music-server-app/espmusic-windows-x64.zip",
-      "note": "Extraia a pasta inteira e abra espmusic.exe."
+      "url": "https://github.com/MichelpereiraDev/esp-music-server/releases/latest/download/espmusic-linux-x64.tar.gz",
+      "note": "Extraia e abra o programa espmusic. Precisa do pacote libmpv2 (ou libmpv1)."
     }
   ]
 }
