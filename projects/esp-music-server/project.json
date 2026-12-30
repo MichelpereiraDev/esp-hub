@@ -21,7 +21,7 @@
   "wifi": true,
   "description": [
     "O ESP32-S3 lê as músicas de um cartão microSD e transmite pela sua rede Wi-Fi (streaming HTTP com suporte a avançar e voltar).",
-    "Um gerenciador de arquivos na web permite criar pastas e enviar músicas ou pastas inteiras arrastando para a página. Um app para Android e Linux (Windows em breve) toca a biblioteca, com capas e playlists."
+    "Um gerenciador de arquivos na web permite criar pastas e enviar músicas ou pastas inteiras arrastando para a página. Um app para Android, Linux e Windows toca a biblioteca, com capas e playlists."
   ],
   "requirements": [
     "ESP32-S3 com 4 MB de flash ou mais",
@@ -53,7 +53,7 @@
       "url": "https://github.com/MichelpereiraDev/esp-music-server/releases"
     }
   ],
-  "downloads_title": "Baixar o app (Android e Linux)",
+  "downloads_title": "Baixar o app (Android, Linux e Windows)",
   "downloads": [
     {
       "label": "Android (APK)",
@@ -66,6 +66,12 @@
       "platform": "linux",
       "url": "https://github.com/MichelpereiraDev/esp-music-server/releases/latest/download/espmusic-linux-x64.tar.gz",
       "note": "Extraia e abra o programa espmusic. Precisa do pacote libmpv2 (ou libmpv1)."
+    },
+    {
+      "label": "Windows (instalador)",
+      "platform": "windows",
+      "url": "https://github.com/MichelpereiraDev/esp-music-server/releases/download/v1.0.0/espmusic-1.0.0-windows-setup.exe",
+      "note": "Execute o instalador. Se o SmartScreen avisar: Mais informações → Executar assim mesmo."
     }
   ]
 }
